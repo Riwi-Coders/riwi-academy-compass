@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Prototype delivery
+- Keep the standalone prototype in `public/nexus` as semantic HTML and shared CSS only; it must navigate with JavaScript disabled and open through `file://`.
+- Keep the framework route only as a preview wrapper, never as a dependency of the downloadable prototype; Lovable's host requires its existing framework.
