@@ -1,0 +1,21 @@
+/* Complementos de la versión funcional; la base visual es /nexus/styles.css */
+.field{display:grid;gap:.35rem;font-size:.85rem;color:var(--muted)}
+.field select,.field input[type=number]{background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.55rem .7rem;font:inherit}
+.controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin-top:1rem}
+.check{display:flex;gap:.5rem;align-items:center;font-size:.85rem;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin-top:1rem;border:1px solid var(--border);border-radius:var(--radius)}
+.table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface)}
+.table th,.table td{padding:.6rem .8rem;border-bottom:1px solid var(--border);text-align:left}
+.table td.num,.table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.table input{width:4.5rem;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.3rem .4rem;font:inherit;text-align:right}
+.table tfoot td{font-weight:600}
+.ok{color:#7EE2B8}.bad{color:#FF8FA3}
+.block{margin-top:2.5rem}
+.block h2{font-size:1.3rem;margin-bottom:.5rem}
+.ranking{display:grid;gap:.5rem;margin-top:1rem}
+.ranking li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)}
+.ranking li.win{border-color:var(--accent)}
+.ranking li.out{opacity:.55}
+.answer{white-space:pre-wrap}
+.warn{border-color:var(--accent-2);background:rgba(139,124,246,.08)}
+.notice ul{display:grid;gap:.2rem}
