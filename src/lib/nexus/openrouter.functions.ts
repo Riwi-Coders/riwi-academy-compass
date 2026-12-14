@@ -26,8 +26,10 @@ async function modelosGratuitos() {
   if (cache && Date.now() - cache.en < 5 * 60_000) return cache.modelos;
   const or = await cliente();
   if (!or) throw Object.assign(new Error("sin_clave"), { codigo: "sin_clave" });
-  const res = (await or.models.list()) as unknown as { data: ModeloCatalogo[] };
-  const modelos = res.data.filter(esModeloGratuito).map((m) => ({ id: m.id, nombre: m.name ?? m.id }));
+  // El SDK devuelve una respuesta paginada: { result: { data } }.
+  const res = (await or.models.list()) as unknown as { result?: { data?: ModeloCatalogo[] }; data?: ModeloCatalogo[] };
+  const lista = res.result?.data ?? res.data ?? [];
+  const modelos = lista.filter(esModeloGratuito).map((m) => ({ id: m.id, nombre: m.name ?? m.id }));
   cache = { en: Date.now(), modelos };
   return modelos;
 }
