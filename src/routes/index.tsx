@@ -57,7 +57,7 @@ function Inicio() {
     const protegido = protegerDatos(pregunta.trim());
     const humano = requiereHumano(protegido.texto);
     if (humano.requiere) {
-      setTurno({ pregunta: protegido.texto, resultado: { tipo: "humano", temas: humano.temas, ocultos: protegido.ocultos } });
+      setTurno({ pregunta: protegido.texto, resultado: { tipo: "humano", temas: humano.temas, responsable: humano.responsable, ocultos: protegido.ocultos } });
       return;
     }
     setTurno({ pregunta: protegido.texto, resultado: null });
@@ -98,11 +98,16 @@ function Inicio() {
           <p className="eyebrow">Asistente académico · RIWI</p>
           <h1 id="h1">Hola, coder. <span className="accent">¿Qué necesitas aprender hoy?</span></h1>
           <p className="lead">Pregunta sobre programación y conceptos académicos generales. NEXUS responde con un modelo gratuito de OpenRouter.</p>
+          <AvisoIA />
           <form className="ask" onSubmit={onSubmit}>
             <label htmlFor="q" className="sr-only">Tu pregunta</label>
-            <input id="q" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Escribe tu pregunta aquí..." autoComplete="off" maxLength={2000} />
+            <input id="q" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Escribe tu pregunta aquí..." autoComplete="off" maxLength={2000} aria-describedby="q-limites" />
             <button type="submit" className="btn btn-primary">Consultar <span aria-hidden="true">→</span></button>
           </form>
+          <div className="form-note" id="q-limites">
+            <span>Máximo 2.000 caracteres · NEXUS no guarda historial.</span>
+            <Link to="/ayuda">Solicitar ayuda al TL o tutor responsable del clan</Link>
+          </div>
           {selector}
           {errorCatalogo && <p className="notice warn" role="alert">{errorCatalogo} <button className="btn btn-link" onClick={cargarCatalogo}>Reintentar</button></p>}
           {!errorCatalogo && modelos.length > 0 && !disponible && <p className="notice warn" role="alert">El modelo {modelo} no está disponible en el catálogo gratuito actual. Selecciona otra variante gratuita.</p>}
@@ -112,7 +117,6 @@ function Inicio() {
               <li key={q}><button type="button" className="card" style={{ width: "100%", textAlign: "left", color: "inherit", font: "inherit", cursor: "pointer" }} onClick={() => void preguntar(q!)}><span className="card-tag">{tag}</span><span className="card-q">{q}</span><span className="card-go" aria-hidden="true">→</span></button></li>
             ))}
           </ul>
-          <AvisoIA />
         </section>
       ) : (
         <Conversacion turno={turno} onNueva={() => setTurno(null)} onReintentar={() => void preguntar(turno.pregunta)} selector={selector} />
@@ -159,8 +163,8 @@ function Conversacion({ turno, onNueva, onReintentar, selector }: { turno: Turno
         <article className="msg msg-bot msg-limit">
           <p className="msg-who"><span className="avatar" aria-hidden="true">N</span> NEXUS <span className="badge badge-soft">Supervisión humana</span></p>
           <h2 className="msg-title">Esta consulta necesita a una persona</h2>
-          <p>Tu pregunta trata un tema personal de alto impacto ({r.temas.join(", ")}). Por seguridad, <strong>no se envió al modelo de IA</strong>. Consulta con tu coach o con un profesional calificado.</p>
-          <div className="actions"><Link to="/ayuda" className="btn btn-primary">Cómo contactar a un coach</Link></div>
+          <p>Tu pregunta trata un tema personal o una decisión real de alto impacto ({r.temas.join(", ")}). Por seguridad, <strong>no se envió al modelo de IA</strong>. Acude a {r.responsable}. NEXUS no decide por ti: la decisión final corresponde a una persona autorizada.</p>
+          <div className="actions"><Link to="/ayuda" className="btn btn-primary">Solicitar ayuda humana</Link></div>
         </article>
       )}
       {r?.tipo === "error" && (

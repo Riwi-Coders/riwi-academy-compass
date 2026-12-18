@@ -10,7 +10,7 @@ export type CodigoError = "sin_clave" | "clave_invalida" | "no_disponible" | "no
 
 export type ResultadoConsulta =
   | { tipo: "respuesta"; texto: string; modelo: string; fuentes: string[]; incierta: boolean; ocultos: string[] }
-  | { tipo: "humano"; temas: string[]; ocultos: string[] }
+  | { tipo: "humano"; temas: string[]; responsable: string; ocultos: string[] }
   | { tipo: "error"; codigo: CodigoError; mensaje: string; ocultos: string[] };
 
 let cache: { en: number; modelos: { id: string; nombre: string }[] } | null = null;
@@ -68,7 +68,7 @@ export const consultar = createServerFn({ method: "POST" })
     // Se repite la protección en el servidor aunque el navegador ya la aplique.
     const { texto, ocultos } = protegerDatos(data.pregunta);
     const humano = requiereHumano(texto);
-    if (humano.requiere) return { tipo: "humano", temas: humano.temas, ocultos };
+    if (humano.requiere) return { tipo: "humano", temas: humano.temas, responsable: humano.responsable, ocultos };
 
     try {
       const gratis = await modelosGratuitos();

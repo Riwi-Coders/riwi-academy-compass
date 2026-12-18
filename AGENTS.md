@@ -31,6 +31,6 @@ use the editor.
 
 ## Prototype delivery
 - Keep the standalone prototype in `public/nexus` as semantic HTML and shared CSS only; it must navigate with JavaScript disabled and open through `file://`.
-- The functional app lives in TanStack routes (`/`, `/comparar`, `/ayuda`) reusing `public/nexus/styles.css`; never make the static prototype depend on JS.
+- The functional app lives in TanStack routes (`/`, `/comparar`, `/responsable`, `/evidencias`, `/ayuda`) reusing `public/nexus/styles.css`; never make the static prototype depend on JS.
 - Keep NEXUS rules and matrix logic as pure functions in `src/lib/nexus/` so browser, server and tests share them.
 - Call OpenRouter only from `src/lib/nexus/openrouter.functions.ts`, re-applying data protection and free-model validation server-side; the key must never reach the client.

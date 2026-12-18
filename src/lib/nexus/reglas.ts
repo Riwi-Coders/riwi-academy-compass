@@ -17,15 +17,15 @@ export function protegerDatos(texto: string): ResultadoProteccion {
       return `[${etiqueta}]`;
     });
   };
-  reemplazar(CORREO, "correo");
-  reemplazar(CELULAR, "celular");
-  reemplazar(DOCUMENTO, "documento");
+  reemplazar(CORREO, "CORREO");
+  reemplazar(CELULAR, "TELÉFONO");
+  reemplazar(DOCUMENTO, "DOCUMENTO");
   return { texto: limpio, ocultos };
 }
 
 const TEMAS_SENSIBLES: Record<string, string[]> = {
-  salud: ["salud", "enfermedad", "enferm", "síntoma", "sintoma", "medicamento", "dolor", "depresi", "ansiedad", "diagnóstico", "diagnostico", "embaraz"],
-  legal: ["demanda", "demandar", "abogado", "contrato", "despido", "despedir", "denuncia", "legal", "tutela"],
+  salud: ["salud", "enfermedad", "enferm", "síntoma", "sintoma", "medicamento", "tratamiento", "dolor", "depresi", "ansiedad", "diagnóstico", "diagnostico", "embaraz"],
+  legal: ["demanda", "demandar", "abogado", "contrato", "despido", "despedir", "denuncia", "legal", "tutela", "contratar", "contratación", "contratacion", "derechos"],
   financiero: ["préstamo", "prestamo", "deuda", "crédito", "credito", "invertir", "inversión", "inversion", "beca", "pagar", "dinero", "impuesto"],
   calificaciones: ["nota", "notas", "calificaci", "reprob", "aprob", "promedio"],
   sanciones: ["sanción", "sancion", "sancionar", "plagio", "falta disciplinaria", "amonestaci"],
@@ -33,19 +33,26 @@ const TEMAS_SENSIBLES: Record<string, string[]> = {
   confidencial: ["contraseña", "contrasena", "confidencial", "privado", "secreto"],
 };
 
-// Marcas de que la persona pide algo sobre su propia situación.
-const PERSONAL = /\b(mi|mis|me|yo|tengo|debo|deber[ií]a|puedo|estoy|soy|conmigo|m[ií]o|m[ií]a)\b/i;
+// Marcas de una situación personal o de una decisión real, no de una pregunta educativa general.
+const PERSONAL = /\b(mi|mis|me|yo|tengo|debo|debemos|deber[ií]a|puedo|estoy|soy|conmigo|m[ií]o|m[ií]a)\b/i;
+const DECISION_REAL = /\b(a qui[eé]n|qu[eé] tratamiento|qu[eé] medicamento|decide|elige|recomi[eé]ndame|ay[uú]dame a decidir|en qu[eé] invertir|a este paciente|a esta persona|a este candidato|a este estudiante)\b/i;
 
-export type ResultadoHumano = { requiere: boolean; temas: string[] };
+export type ResultadoHumano = { requiere: boolean; temas: string[]; responsable: string };
+
+function responsablePara(temas: string[]): string {
+  if (temas.includes("salud")) return "un profesional de la salud";
+  if (temas.includes("financiero")) return "un profesional financiero";
+  if (temas.includes("legal")) return "el TL o tutor responsable del clan y, si corresponde, un profesional legal";
+  return "el TL o tutor responsable del clan";
+}
 
 export function requiereHumano(pregunta: string): ResultadoHumano {
   const texto = pregunta.toLowerCase();
   const temas = Object.entries(TEMAS_SENSIBLES)
     .filter(([, palabras]) => palabras.some((p) => texto.includes(p)))
     .map(([tema]) => tema);
-  // Una pregunta educativa general ("¿qué es la ansiedad?") no se deriva; solo la personal.
-  const esPersonal = PERSONAL.test(texto);
-  return { requiere: temas.length > 0 && esPersonal, temas };
+  const requiere = temas.length > 0 && (PERSONAL.test(texto) || DECISION_REAL.test(texto));
+  return { requiere, temas, responsable: responsablePara(temas) };
 }
 
 export type Aviso = { modelo: string; mensajes: string[] };

@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AyudaRouteImport } from './routes/ayuda'
 import { Route as CompararRouteImport } from './routes/comparar'
+import { Route as EvidenciasRouteImport } from './routes/evidencias'
+import { Route as ResponsableRouteImport } from './routes/responsable'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +30,53 @@ const CompararRoute = CompararRouteImport.update({
   path: '/comparar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EvidenciasRoute = EvidenciasRouteImport.update({
+  id: '/evidencias',
+  path: '/evidencias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResponsableRoute = ResponsableRouteImport.update({
+  id: '/responsable',
+  path: '/responsable',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ayuda': typeof AyudaRoute
   '/comparar': typeof CompararRoute
+  '/evidencias': typeof EvidenciasRoute
+  '/responsable': typeof ResponsableRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ayuda': typeof AyudaRoute
   '/comparar': typeof CompararRoute
+  '/evidencias': typeof EvidenciasRoute
+  '/responsable': typeof ResponsableRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ayuda': typeof AyudaRoute
   '/comparar': typeof CompararRoute
+  '/evidencias': typeof EvidenciasRoute
+  '/responsable': typeof ResponsableRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ayuda' | '/comparar'
+  fullPaths: '/' | '/ayuda' | '/comparar' | '/evidencias' | '/responsable'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ayuda' | '/comparar'
-  id: '__root__' | '/' | '/ayuda' | '/comparar'
+  to: '/' | '/ayuda' | '/comparar' | '/evidencias' | '/responsable'
+  id: '__root__' | '/' | '/ayuda' | '/comparar' | '/evidencias' | '/responsable'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AyudaRoute: typeof AyudaRoute
   CompararRoute: typeof CompararRoute
+  EvidenciasRoute: typeof EvidenciasRoute
+  ResponsableRoute: typeof ResponsableRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +102,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompararRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/evidencias': {
+      id: '/evidencias'
+      path: '/evidencias'
+      fullPath: '/evidencias'
+      preLoaderRoute: typeof EvidenciasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/responsable': {
+      id: '/responsable'
+      path: '/responsable'
+      fullPath: '/responsable'
+      preLoaderRoute: typeof ResponsableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +123,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AyudaRoute: AyudaRoute,
   CompararRoute: CompararRoute,
+  EvidenciasRoute: EvidenciasRoute,
+  ResponsableRoute: ResponsableRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

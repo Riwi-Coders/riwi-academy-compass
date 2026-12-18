@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 const NAV = [
   { to: "/", icono: "I", texto: "Inicio" },
   { to: "/comparar", icono: "M", texto: "Comparar modelos" },
+  { to: "/responsable", icono: "U", texto: "Uso responsable" },
+  { to: "/evidencias", icono: "E", texto: "Evidencias" },
   { to: "/ayuda", icono: "A", texto: "Ayuda" },
 ] as const;
 
@@ -46,7 +48,11 @@ export function AvisoIA() {
   return (
     <aside className="notice" role="note">
       <span className="notice-icon" aria-hidden="true">i</span>
-      <p>NEXUS usa inteligencia artificial y sus respuestas pueden contener errores. No tiene acceso a Moodle, calificaciones, horarios ni información privada de RIWI. Usa solo información ficticia y no confidencial: el modelo Nemotron gratuito registra información de uso.</p>
+      <div className="notice-copy">
+        <strong>NEXUS es un asistente académico experimental.</strong>
+        <p>Puede equivocarse y generar información incorrecta. No sustituye a docentes, tutores ni profesionales, ni toma decisiones académicas, médicas, legales o financieras. No garantiza que las fuentes sugeridas sean correctas o estén actualizadas.</p>
+        <p>No accede a Moodle, calificaciones, horarios ni información privada de RIWI. La pregunta protegida se envía a OpenRouter solo para generar la respuesta; NEXUS no guarda historial. Usa información ficticia y no confidencial: Nemotron gratuito registra información de uso.</p>
+      </div>
     </aside>
   );
 }
